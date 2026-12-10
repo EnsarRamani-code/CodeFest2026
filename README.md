@@ -38,6 +38,22 @@ The usual request path is:
 
 ## Run the application
 
+### Docker (recommended for a consistent local demo)
+
+Install Docker Desktop, clone the repository, then run from the project directory:
+
+```sh
+docker compose up --build
+```
+
+Open <http://localhost:8000>. Docker starts the Laravel app and MariaDB. On the first start, MariaDB imports `SQL/codefest.sql`, which is the project's shared starting database snapshot. The matching report images from `storage/app/public/reports` are included under `docker/seed-uploads` and copied into a persistent upload volume. The app applies any migrations after the database is ready.
+
+The named Docker volumes preserve database changes and uploaded files across restarts on that laptop. To recreate the same starting data on a different laptop, clone/pull the same repository and start Docker there; each laptop gets its own copy. This setup does not synchronize later edits between laptops. To intentionally reset the local database and uploads to the committed starting snapshot, run `docker compose down -v` and then `docker compose up --build` (this deletes local Docker database and upload changes).
+
+The SQL file is only imported when the database volume is first created. If you update `SQL/codefest.sql`, reset the database volume before expecting Docker to import the new snapshot. The database credentials and fallback application key in `docker-compose.yml` are for local development only; do not expose this stack to the internet or reuse those credentials in deployment.
+
+To stop the containers without deleting their data, press Ctrl+C or run `docker compose down`.
+
 ### Requirements
 
 - PHP 8.1+, Composer, and a database supported by the selected Laravel connection.
